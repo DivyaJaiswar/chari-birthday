@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 29th Birthday, Chari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #fff8f8;
+      --bg-2: #fff3f5;
+      --card: rgba(255, 255, 255, 0.82);
+      --card-solid: #ffffff;
+      --text: #24181b;
+      --muted: #6d555b;
+      --cherry: #8f102c;
+      --cherry-dark: #6f0b22;
+      --cherry-soft: #f5d8df;
+      --line: #eedee3;
+      --shadow: 0 20px 60px rgba(143, 16, 44, 0.10);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg-1) 0%, #fffafa 45%, var(--bg-2) 100%);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 84px 0 56px;
+    }
+
+    .blur {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(70px);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .blur.one {
+      width: 220px;
+      height: 220px;
+      background: rgba(193, 43, 82, 0.18);
+      top: 32px;
+      left: 4%;
+    }
+
+    .blur.two {
+      width: 280px;
+      height: 280px;
+      background: rgba(143, 16, 44, 0.12);
+      top: 80px;
+      right: 4%;
+    }
+
+    .blur.three {
+      width: 220px;
+      height: 220px;
+      background: rgba(233, 152, 170, 0.18);
+      bottom: 10px;
+      left: 34%;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      color: var(--cherry);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+    }
+
+    h1 {
+      font-size: clamp(58px, 8vw, 98px);
+      margin-top: 18px;
+    }
+
+    .hero-name {
+      display: block;
+      color: var(--cherry);
+    }
+
+    .hero-copy {
+      max-width: 620px;
+      margin: 22px 0 0;
+      font-size: 18px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 24px rgba(0,0,0,0.08);
+    }
+
+    .btn-primary {
+      background: var(--cherry-dark);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.9);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .photo-shell {
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 34px;
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .photo-inner {
+      padding: 18px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #fdecef 0%, #f8d7df 50%, #fef6f8 100%);
+    }
+
+    .main-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    section.content-section {
+      padding: 38px 0;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cherry);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 1.02;
+    }
+
+    .section-copy {
+      max-width: 730px;
+      color: var(--muted);
+      line-height: 1.9;
+      margin-top: 16px;
+      font-size: 17px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .card h3 {
+      font-size: 30px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 15px;
+    }
+
+    .message-box {
+      background: linear-gradient(135deg, #7d0d26 0%, #991936 100%);
+      color: #fff;
+      border-radius: 34px;
+      padding: 40px 34px;
+      box-shadow: 0 20px 50px rgba(125, 13, 38, 0.22);
+      margin-top: 10px;
+    }
+
+    .message-box .section-label {
+      color: #f7dce2;
+      margin-bottom: 12px;
+    }
+
+    .message-box p {
+      margin: 18px 0 0;
+      max-width: 900px;
+      line-height: 1.95;
+      color: rgba(255,255,255,0.88);
+      font-size: 17px;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .reason-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+    }
+
+    .reason-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fae9ed;
+      color: var(--cherry);
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .reason-card p {
+      margin: 0;
+      color: #513d42;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 6px;
+    }
+
+    .gallery-card,
+    .ideas-card {
+      border-radius: 32px;
+      overflow: hidden;
+    }
+
+    .gallery-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 30px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+    }
+
+    .gallery-card h3,
+    .ideas-card h3 {
+      font-size: 38px;
+      line-height: 1.05;
+    }
+
+    .gallery-card p,
+    .ideas-card p {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 15px;
+      margin-top: 12px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+      align-items: start;
+    }
+
+    .gallery-grid figure {
+      margin: 0;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .gallery-grid figcaption {
+      font-size: 12px;
+      color: #7a6066;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .gallery-placeholder {
+      aspect-ratio: 1 / 1;
+      border: 2px dashed #edd8de;
+      border-radius: 24px;
+      background: #fcf4f6;
+      color: #8b7379;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ideas-card {
+      background: linear-gradient(135deg, #a31838 0%, #c7425e 100%);
+      padding: 30px;
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(163, 24, 56, 0.20);
+    }
+
+    .ideas-card p,
+    .ideas-card .mini-label,
+    .ideas-card li {
+      color: rgba(255,255,255,0.92);
+    }
+
+    .ideas-box {
+      margin-top: 22px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .mini-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      opacity: 0.95;
+    }
+
+    ul {
+      margin: 14px 0 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin: 10px 0;
+      line-height: 1.7;
+    }
+
+    footer {
+      padding: 16px 0 42px;
+      text-align: center;
+      color: #8b7379;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .bottom-grid,
+      .cards-3,
+      .reasons-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-shell {
+        max-width: 500px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding-top: 62px;
+      }
+
+      .cards-3,
+      .reasons-grid,
+      .bottom-grid,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        width: min(100% - 20px, 1120px);
+      }
+
+      .message-box,
+      .gallery-card,
+      .ideas-card,
+      .card {
+        border-radius: 26px;
+      }
+
+      .button-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+    }
+    .hover-meme {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.hover-meme img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hover-meme .meme-caption {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.hover-meme:hover .meme-caption {
+  opacity: 1;
+}
+
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="blur one"></div>
+    <div class="blur two"></div>
+    <div class="blur three"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Celebrating 29 years of you</span>
+        <h1>
+          Happy 29th Birthday,
+          <span class="hero-name">Chari</span>
+        </h1>
+        <p class="hero-copy">
+          A small website made with love to celebrate someone who was once a housemate,
+          always a special part of life, and forever worthy of joy, laughter, and beautiful things.
+        </p>
+
+        <div class="button-row">
+          <a class="btn btn-primary" href="#memories">See the memories</a>
+          <a class="btn btn-secondary" href="#reasons">29 reasons why</a>
+        </div>
+      </div>
+
+      <div class="photo-shell">
+        <div class="photo-inner">
+          <div class="main-photo">
+            <img src="images/image1-mybirthday.jpg" alt="Chari kayaking adventure" />
+          </div>
+          <p class="photo-caption">A favourite memory, framed with love.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memories" class="content-section">
+    <div class="container">
+      <div class="section-label">Memories</div>
+      <h2 class="section-title">A friendship worth celebrating</h2>
+      <p class="section-copy">
+        Some people become part of your life in quiet, unforgettable ways. This space is for the moments,
+        feelings, and memories that still mean something.
+      </p>
+
+      <div class="cards-3">
+        <article class="card">
+          <h3>From housemates to lifelong friends</h3>
+          <p>
+            From shared meals and late-night talks to random laughs in the middle of ordinary days,
+            living together created memories that never really leave.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>The little things</h3>
+          <p>
+            The inside jokes, the comfort of having someone around, and the way even stressful days became lighter
+            with your presence — that is what made our time special.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>A new chapter at 29</h3>
+          <p>
+            This year is a celebration of everything you have already become and everything beautiful
+            that is still on its way to you.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container">
+      <div class="message-box">
+        <div class="section-label">Birthday message</div>
+        <h2 class="section-title">To my former housemate and dear friend</h2>
+        <p>
+          Happy 29th birthday. I hope this year brings you the kind of peace that feels deserved,
+          the kind of joy that arrives naturally, and the kind of love that reminds you how special you are.
+          Thank you for the memories, the comfort, and the chapter of life we once shared.
+          No matter where life goes, I will always be grateful for that part of the story.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reasons" class="content-section">
+    <div class="container">
+      <div class="section-label">29 reasons</div>
+      <h2 class="section-title">Why today should feel extra special</h2>
+
+      <div class="reasons-grid">
+        <div class="reason-card"><div class="reason-number">1</div><p>Your warmth makes people feel at ease.</p></div>
+        <div class="reason-card"><div class="reason-number">2</div><p>You bring calm in chaotic moments.</p></div>
+        <div class="reason-card"><div class="reason-number">3</div><p>Your laughter is unforgettable.</p></div>
+        <div class="reason-card"><div class="reason-number">4</div><p>You know how to make a place feel like home.</p></div>
+        <div class="reason-card"><div class="reason-number">5</div><p>You are stronger than you realise.</p></div>
+        <div class="reason-card"><div class="reason-number">6</div><p>You care deeply about people you love.</p></div>
+        <div class="reason-card"><div class="reason-number">7</div><p>You have a beautiful heart.</p></div>
+        <div class="reason-card"><div class="reason-number">8</div><p>You make ordinary memories special.</p></div>
+        <div class="reason-card"><div class="reason-number">9</div><p>You are thoughtful in ways that matter.</p></div>
+        <div class="reason-card"><div class="reason-number">10</div><p>You inspire comfort and trust.</p></div>
+        <div class="reason-card"><div class="reason-number">11</div><p>You deserve to be celebrated fully.</p></div>
+        <div class="reason-card"><div class="reason-number">12</div><p>You have grown through so much.</p></div>
+        <div class="reason-card"><div class="reason-number">13</div><p>Your presence is genuinely missed.</p></div>
+        <div class="reason-card"><div class="reason-number">14</div><p>You make friendship feel easy.</p></div>
+        <div class="reason-card"><div class="reason-number">15</div><p>You have a quiet kind of magic.</p></div>
+        <div class="reason-card"><div class="reason-number">16</div><p>You are resilient.</p></div>
+        <div class="reason-card"><div class="reason-number">17</div><p>You are memorable.</p></div>
+        <div class="reason-card"><div class="reason-number">18</div><p>You are lovable.</p></div>
+        <div class="reason-card"><div class="reason-number">19</div><p>You are full of grace.</p></div>
+        <div class="reason-card"><div class="reason-number">20</div><p>You have your own spark.</p></div>
+        <div class="reason-card"><div class="reason-number">21</div><p>You turn moments into memories.</p></div>
+        <div class="reason-card"><div class="reason-number">22</div><p>You deserve peace and joy.</p></div>
+        <div class="reason-card"><div class="reason-number">23</div><p>You are easy to root for.</p></div>
+        <div class="reason-card"><div class="reason-number">24</div><p>You have a beautiful future ahead.</p></div>
+        <div class="reason-card"><div class="reason-number">25</div><p>You make life brighter.</p></div>
+        <div class="reason-card"><div class="reason-number">26</div><p>You are one of a kind.</p></div>
+        <div class="reason-card"><div class="reason-number">27</div><p>You are cherished.</p></div>
+        <div class="reason-card"><div class="reason-number">28</div><p>You are worth celebrating.</p></div>
+        <div class="reason-card"><div class="reason-number">29</div><p>And this is your year.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="container bottom-grid">
+      <div class="gallery-card">
+        <h3>Photo gallery</h3>
+        <div class="gallery-grid">
+          <figure>
+            <img src="images/image2-sunset.jpg" alt="Celebrating a birthday together" />
+            <figcaption>You loving beaches</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/image8-groceryrun.jpg" alt="Grocery run together" />
+            <figcaption>Our grocery adventures</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/image3-muffins.jpg" alt="Chari baking muffins" />
+            <figcaption>Chari baking her famous muffins</figcaption>
+          </figure>
+
+          <figure>
+            <img src="images/image4-bonecho.jpg" alt="Trip to Bon Echo" />
+            <figcaption>Trip to Bon Echo</figcaption>
+          </figure>
+            <figure>
+            <img src="images/image5-goingout.jpg" alt="Going out" />
+            <figcaption>Celebrating Your Success</figcaption>
+          </figure>  
+          <figure>
+            <img src="images/image7-saree.jpg" alt="Wearing Chari's saree" />
+            <figcaption>Me wearing Chari's saree lol ;)</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="ideas-card">
+        <h3>Our Memories</h3>
+        <p>
+          Hey Chari! I miss you loads!
+        </p>
+        <div class="ideas-box">
+          <div class="mini-label">Iconic Bitches</div>
+          <ul>
+            <li>Miss all those nights we went out stargazing</li>
+            <li>Loved that someone would wait for me so we could eat together</li>
+            <li>Laughing with you at the silliest jokes hehe</li>
+            <li>So many memorable days with you that I can’t even put them into words</li>
+            <li>Me constantly making fun of your age and you always coming back with a banger comeback</li>
+          </ul>
+        </div>
+       <div class="hover-meme">
+        <img src="images/image9.jpg" alt="goofy her" />
+        <div class="meme-caption">
+          You running away after I reminded you you're turning 29 🏃‍♀️
+        </div>
+     </div>
+    </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with love for Chari’s 29th ✨
+  </footer>
+</body>
+</html>
